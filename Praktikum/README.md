@@ -38,6 +38,17 @@ Praktikum ini dirancang untuk memberikan pengalaman langsung dalam mengimplement
    - Ketahanan representasi warna terhadap perubahan pencahayaan dan derau.
    - Pemrosesan citra berwarna: ekualisasi per kanal RGB vs. ekualisasi intensitas.
    - Segmentasi berbasis warna dengan jarak Euclidean dan Mahalanobis.
+5. **Restorasi Citra dan Operasi Dasar Geometrik (Sub-CPMK-5)**:
+   - Model derau dan penaksiran parameter derau.
+   - Restorasi citra bila hanya terdapat derau.
+   - Fungsi degradasi, penapis invers, dan penapis Wiener.
+   - Interpolasi dan transformasi *affine*.
+   - Studi kasus: meluruskan foto manifes yang miring.
+6. **Morfologi Citra Biner untuk Perbaikan Hasil Pemrosesan (Sub-CPMK-6)**:
+   - Erosi dan dilasi dari definisi serta operasi *opening* dan *closing* dengan elemen penstruktur.
+   - Transformasi *hit-or-miss*, ekstraksi batas, pengisian lubang (*hole filling*), dan komponen terhubung.
+   - Kerangka (*skeletonization*) dan rekonstruksi morfologi.
+   - Studi kasus: membersihkan masker deteksi kapal dari citra SAR.
 
 ---
 
@@ -47,9 +58,9 @@ Praktikum ini dirancang untuk memberikan pengalaman langsung dalam mengimplement
 |:--:|:---------|:------|:-------|:------:|
 | 1 | Sub-CPMK-2 | Perbaikan Citra pada Domain Spasial | `11241063_Muhammad_Wisnu_Wardhana_Praktikum1` | ✅ Selesai |
 | 2 | Sub-CPMK-3 | Transformasi dan Penapisan pada Domain Frekuensi | `11241063_Muhammad_Wisnu_Wardhana_Praktikum2.ipynb` | ✅ Selesai |
-| 3 | Sub-CPMK-4 | Transformasi Ruang Warna untuk Analisis dan Pemrosesan Citra | `11241063_Muhammad_Wisnu_Wardhana_Praktikum3.ipynb` | ✅ Selesai |
-| 4 | Sub-CPMK-4 | Transformasi Ruang Warna untuk Analisis dan Pemrosesan Citra | `11241063_Muhammad_Wisnu_Wardhana_Praktikum3.ipynb` | ✅ Selesai |
-| 5 | Sub-CPMK-4 | Transformasi Ruang Warna untuk Analisis dan Pemrosesan Citra | `11241063_Muhammad_Wisnu_Wardhana_Praktikum3.ipynb` | ✅ Selesai |
+| 3 | Sub-CPMK-4 | Transformasi Ruang Warna untuk Analisis dan Pemrosesan Citra | `11241063_Muhammad_Wisnu_Wardhana_Praktikum3 (2).ipynb` | ✅ Selesai |
+| 4 | Sub-CPMK-5 | Restorasi Citra dan Operasi Dasar Geometrik | `11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK5.ipynb` | ✅ Selesai |
+| 5 | Sub-CPMK-6 | Morfologi Citra Biner untuk Perbaikan Hasil Pemrosesan | `11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK6.ipynb` | ✅ Selesai |
 
 > ⚠️ Berkas Praktikum 1 tersimpan **tanpa ekstensi** `.ipynb`, padahal isinya notebook JSON yang valid. Tambahkan ekstensi `.ipynb` setelah mengunduh agar dapat langsung dibuka di Jupyter/Colab.
 
@@ -59,12 +70,13 @@ Praktikum ini dirancang untuk memberikan pengalaman langsung dalam mengimplement
 
 ```text
 IF2514505/
-├── README.md                                             # Dokumentasi utama (ringkasan)
 └── Praktikum/
-    ├── README.md                                         # Dokumentasi praktikum (berkas ini)
-    ├── 11241063_Muhammad_Wisnu_Wardhana_Praktikum1       # Sub-CPMK-2: Domain Spasial
-    ├── 11241063_Muhammad_Wisnu_Wardhana_Praktikum2.ipynb # Sub-CPMK-3: Domain Frekuensi
-    └── 11241063_Muhammad_Wisnu_Wardhana_Praktikum3.ipynb # Sub-CPMK-4: Ruang Warna
+    ├── README.md                                                 # Dokumentasi praktikum (berkas ini)
+    ├── 11241063_Muhammad_Wisnu_Wardhana_Praktikum1               # Sub-CPMK-2: Domain Spasial
+    ├── 11241063_Muhammad_Wisnu_Wardhana_Praktikum2.ipynb         # Sub-CPMK-3: Domain Frekuensi
+    ├── 11241063_Muhammad_Wisnu_Wardhana_Praktikum3 (2).ipynb     # Sub-CPMK-4: Ruang Warna
+    ├── 11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK5.ipynb     # Sub-CPMK-5: Restorasi & Geometrik
+    └── 11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK6.ipynb     # Sub-CPMK-6: Morfologi Citra Biner
 ```
 
 ---
