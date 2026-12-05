@@ -49,6 +49,16 @@ Praktikum ini dirancang untuk memberikan pengalaman langsung dalam mengimplement
    - Transformasi *hit-or-miss*, ekstraksi batas, pengisian lubang (*hole filling*), dan komponen terhubung.
    - Kerangka (*skeletonization*) dan rekonstruksi morfologi.
    - Studi kasus: membersihkan masker deteksi kapal dari citra SAR.
+7. **Segmentasi Citra (Sub-CPMK-7)**:
+   - Pengambangan global (Otsu dan iteratif), ambang lokal/adaptif, koreksi iluminasi, dan rata-rata bergerak.
+   - Segmentasi berbasis wilayah (*region growing* dan *split-and-merge*).
+   - Deteksi tepi (Sobel dan Canny dari definisi), Transformasi Hough (garis & lingkaran), serta *watershed* peta jarak dan studi kasus SAR.
+8. **Ekstraksi dan Seleksi Fitur Citra (Sub-CPMK-8)**:
+   - Fitur bentuk (keliling, sirkularitas, eksentrisitas, *solidity*, *extent*), momen histogram, GLCM, LBP `riu2`, dan rerata hue melingkar.
+   - Normalisasi fitur, seleksi fitur (ANOVA F, *Mutual Information*, SFS, PCA), dan analisis kebocoran data (*data leakage*) pada dataset SAR.
+9. **Representasi, Deskripsi Fitur, dan Analisis Pipeline (Sub-CPMK-9)**:
+   - Kode rantai Freeman, beda pertama, *shape number*, deskriptor Fourier ternormalisasi & rekonstruksi, serta momen invarian Hu.
+   - Evaluasi pipeline SAR utuh per tahap (deteksi, segmentasi, klasifikasi), perbandingan set deskriptor, visualisasi hasil, dan reprodusibilitas.
 
 ---
 
@@ -61,6 +71,9 @@ Praktikum ini dirancang untuk memberikan pengalaman langsung dalam mengimplement
 | 3 | Sub-CPMK-4 | Transformasi Ruang Warna untuk Analisis dan Pemrosesan Citra | `11241063_Muhammad_Wisnu_Wardhana_Praktikum3 (2).ipynb` | ✅ Selesai |
 | 4 | Sub-CPMK-5 | Restorasi Citra dan Operasi Dasar Geometrik | `11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK5.ipynb` | ✅ Selesai |
 | 5 | Sub-CPMK-6 | Morfologi Citra Biner untuk Perbaikan Hasil Pemrosesan | `11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK6.ipynb` | ✅ Selesai |
+| 6 | Sub-CPMK-7 | Menerapkan dan Membandingkan Teknik Segmentasi Citra | `11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK7.ipynb` | ✅ Selesai |
+| 7 | Sub-CPMK-8 | Ekstraksi dan Seleksi Fitur Citra | `11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK8.ipynb` | ✅ Selesai |
+| 8 | Sub-CPMK-9 | Representasi, Deskripsi Fitur, dan Analisis Pipeline | `11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK9.ipynb` | ✅ Selesai |
 
 > ⚠️ Berkas Praktikum 1 tersimpan **tanpa ekstensi** `.ipynb`, padahal isinya notebook JSON yang valid. Tambahkan ekstensi `.ipynb` setelah mengunduh agar dapat langsung dibuka di Jupyter/Colab.
 
@@ -76,7 +89,10 @@ IF2514505/
     ├── 11241063_Muhammad_Wisnu_Wardhana_Praktikum2.ipynb         # Sub-CPMK-3: Domain Frekuensi
     ├── 11241063_Muhammad_Wisnu_Wardhana_Praktikum3 (2).ipynb     # Sub-CPMK-4: Ruang Warna
     ├── 11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK5.ipynb     # Sub-CPMK-5: Restorasi & Geometrik
-    └── 11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK6.ipynb     # Sub-CPMK-6: Morfologi Citra Biner
+    ├── 11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK6.ipynb     # Sub-CPMK-6: Morfologi Citra Biner
+    ├── 11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK7.ipynb     # Sub-CPMK-7: Segmentasi Citra
+    ├── 11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK8.ipynb     # Sub-CPMK-8: Ekstraksi & Seleksi Fitur
+    └── 11241063_Muhammad_Wisnu_Wardhana_PraktikumCPMK9.ipynb     # Sub-CPMK-9: Representasi, Deskripsi & Pipeline
 ```
 
 ---
@@ -89,12 +105,13 @@ Untuk menjalankan notebook praktikum, pastikan telah terpasang **Python 3.8+** (
 - **NumPy** — komputasi matriks dan array numerik (termasuk `numpy.fft`)
 - **Matplotlib** — visualisasi citra, grafik perbandingan, dan histogram
 - **OpenCV (`opencv-python`)** — manipulasi citra performa tinggi
-- **scikit-image** — operasi pemrosesan citra ilmiah (mis. `rgb2hsv`, `rgb2lab`)
-- **SciPy** — konvolusi dan statistik pendukung
+- **scikit-image** — operasi pemrosesan citra ilmiah (mis. `rgb2hsv`, `rgb2lab`, `watershed`, `graycomatrix`)
+- **scikit-learn** — normalisasi, seleksi fitur, klasifikasi kNN, dan validasi silang
+- **SciPy** — konvolusi, filter, dan statistik pendukung
 
 Pemasangan pustaka via pip:
 ```bash
-pip install numpy matplotlib opencv-python scikit-image scipy jupyter
+pip install numpy matplotlib opencv-python scikit-image scikit-learn scipy jupyter
 ```
 
 ---
